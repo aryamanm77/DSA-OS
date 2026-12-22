@@ -1,0 +1,26 @@
+PASS  Initial snapshot and empty structures
+PASS  Idle poll omits full state
+PASS  Folder attach precedes stack push
+PASS  File identity, before and after, no stored body
+PASS  Rename keeps the stable ID
+PASS  Move reconnects parents
+PASS  Copy gets a new C ID
+PASS  Deletion spans three structures
+PASS  Restore unlinks before attach
+PASS  Undo stack transfer and list restore
+PASS  Redo transfer and file restore
+PASS  Error contains no successful mutation
+PASS  Search visits and matches agree with C
+PASS  Terminal task has one operation ID
+PASS  Terminal query and actual visits
+PASS  Terminal removal
+PASS  Purge releases only the detached subtree in the diagram
+PASS  Queue order
+PASS  Cancellation corrects rear
+PASS  Dequeue advances front
+PASS  Rapid edits delivered in order without repeats
+PASS  Exact comparison and movement trace by name
+PASS  Exact comparison and movement trace by size
+PASS  Exact comparison and movement trace by date
+PASS  Gap reported and authoritative snapshot sent
+PASS  Reconnect after restart returns a new session and saved tree

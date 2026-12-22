@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>macOS · Virtual Desktop</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="icons.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="apps.js"></script>
+    <script defer src="inspector.js"></script>
+    <script defer src="apple.js"></script>
+    <link rel="stylesheet" href="inspector.css" />
+  </head>
+  <body>
+    <div id="wall"></div>
+    <div id="desktop" hidden>
+      <header id="bar"></header>
+      <main id="space"></main>
+      <div id="windows"></div>
+      <nav id="dock"></nav>
+      <section id="launcher" hidden></section>
+    </div>
+    <div id="cover">
+      <div id="boot">
+        <img src="assets/logo.svg" width="76" alt="Apple" />
+        <div id="track" role="progressbar" aria-label="Starting macOS desktop">
+          <i></i>
+        </div>
+      </div>
+    </div>
+    <aside id="popup" hidden></aside>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="prompt"></dialog>
+  </body>
+</html>

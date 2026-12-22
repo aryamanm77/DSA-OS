@@ -1,0 +1,37 @@
+01  PASS  Sample tree and user
+02  PASS  Empty queue, bin and stacks reject operations
+03  PASS  Validate request types
+04  PASS  Insert folder
+05  PASS  Nested directory and file creation
+06  PASS  Duplicate prevention
+07  PASS  Invalid names, file parent and system protection
+08  PASS  Preorder traversal
+09  PASS  Case-insensitive search
+10  PASS  Reject cyclical move
+11  PASS  Rename
+12  PASS  Text and stale edit check
+13  PASS  Move retains name
+14  PASS  Recursive copy uses independent IDs
+15  PASS  Recycle subtree and list search
+16  PASS  Undo deletion
+17  PASS  Redo deletion
+18  PASS  Restore subtree
+19  PASS  New operation invalidates redo
+20  PASS  Restore conflict leaves list intact
+21  PASS  Permanent deletion clears history
+22  PASS  Missing parent falls back to home
+23  PASS  Insertion sort by name
+24  PASS  Insertion sort by date
+25  PASS  Insertion sort by size
+26  PASS  FIFO insertion
+27  PASS  Pause blocks processing
+28  PASS  Dequeue front
+29  PASS  Cancel last job
+30  PASS  Terminal and GUI share state
+31  PASS  Terminal find and tree
+32  PASS  Terminal restore
+33  PASS  No host command execution
+34  PASS  Reload tree, trash, profile and queue
+35  PASS  Empty bin
+36  PASS  Reset data retains profile
+36 API checks passed

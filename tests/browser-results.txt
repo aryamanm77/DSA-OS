@@ -1,0 +1,55 @@
+1  PASS  Boot progress
+2  PASS  Hello draws a partial stroke and then finishes
+3  PASS  Default name
+4  PASS  Desktop and 18 distinct Dock icons
+5  PASS  Finder menu bar and Apple mark
+6  PASS  About This Mac identifies the student simulation
+7  PASS  Spotlight opens C search result in TextEdit
+8  PASS  Spotlight Enter leaves the opened file unmodified
+9  PASS  Go menu opens Documents
+10  PASS  Drag window
+11  PASS  Resize window
+12  PASS  Maximize
+13  PASS  Minimize
+14  PASS  Full screen exit
+15  PASS  Create folder, open empty directory
+16  PASS  Editor save shortcut
+17  PASS  Save As and context rename
+18  PASS  Multi-selection
+19  PASS  Copy and paste two files
+20  PASS  Recycle and restore with Trash icon update
+21  PASS  Undo to redo stack
+22  PASS  Redo restores file
+23  PASS  Terminal history and file sync
+24  PASS  Explorer search
+25  PASS  List view and sort by size
+26  PASS  Printer pause
+27  PASS  Process one of two jobs
+28  PASS  Collapse folder
+29  PASS  Expand branch
+30  PASS  Finder and Inspector tiled
+31  PASS  C search match appears in Inspector
+32  PASS  Sort follows C order
+33  PASS  Function reference
+34  PASS  Ordered capture history
+35  PASS  Read-only replay
+36  PASS  Queue diagram
+37  PASS  Vertical stacks
+38  PASS  Mac artwork library
+39  PASS  Dark mode, wallpaper and About
+40  PASS  Centered profile and saved skip preference
+41  PASS  Saved profile bypasses first setup
+42  PASS  Application launcher shortcut
+43  PASS  Phone shortcut names fit
+44  PASS  Phone width files
+45  PASS  Phone width term
+46  PASS  Phone width edit
+47  PASS  Phone width history
+48  PASS  Phone width bin
+49  PASS  Phone tree labels stay readable
+50  PASS  Fit shows entire mobile tree
+51  PASS  Phone width inspector
+52  PASS  Phone width print
+53  PASS  Phone width settings
+54  PASS  No browser exceptions or console errors
+54 browser checks passed

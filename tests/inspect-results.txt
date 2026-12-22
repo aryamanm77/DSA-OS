@@ -1,0 +1,23 @@
+PASS  Icon library with 72 choices
+PASS  Choose folder artwork and restore the original
+PASS  All nine local tools open and close, calculator and reminders respond
+PASS  Real directory in tree
+PASS  Actual file and stack push
+PASS  One delete affects three panels
+PASS  Connected list with real path and null
+PASS  Locked view continues capturing
+PASS  Paused view does not block Finder
+PASS  Replay leaves C state unchanged
+PASS  Terminal change auto-received
+PASS  Actual duplicate error surfaced
+PASS  History filter
+PASS  History selection and stepping
+PASS  Other client synchronizes
+PASS  Queue removal
+PASS  Open later reads actual current tree
+PASS  Recent operation retained
+PASS  Dark appearance
+PASS  Phone switching and continuous capture
+Failed to load resource: net::ERR_CONNECTION_REFUSED
+PASS  Reconnection obtains persisted state
+PASS  No unexpected exceptions

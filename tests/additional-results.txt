@@ -1,0 +1,11 @@
+PASS  Greeting cycle reached all five greetings
+PASS  Hello on reload preserves profile picture and name
+PASS  C selects non-conflicting names for repeated copies
+PASS  Move and history navigation
+PASS  Cancel permanent deletion
+PASS  Confirm permanent deletion
+PASS  Unsaved warning allows cancellation
+PASS  Log out preserves local profile
+PASS  Reset profile restores Aryaman
+PASS  Phone file action opens editor
+PASS  No unhandled browser exceptions
