@@ -38,10 +38,9 @@ server.stdout.once("data", async () => {
     const show = (s) => p.locator(s).first().waitFor();
     await p.goto("http://127.0.0.1:18090/");
     await show("#script path");
-    for (let word of ["Namaste", "Namaskara", "Bonjour", "Hola"])
-      await p.getByRole("img", { name: word, exact: true }).waitFor();
-    check("Greeting cycle reached all five greetings", true);
-    await click("setup");
+    await p.getByRole("img", { name: "hello", exact: true }).waitFor();
+    await show("#username");
+    check("English Hello advances automatically to profile setup", true);
     await p.fill("#username", "Student");
     await p.setInputFiles("#photo", path.join(root, "frontend/assets/bay.png"));
     await show("img.avatar");
@@ -49,7 +48,6 @@ server.stdout.once("data", async () => {
     await show("#bar img.avatar");
     await p.reload();
     await show('#script[data-word="hello"] path');
-    await click("setup");
     await show("#locktime strong");
     await show("#welcome img.avatar");
     if (await p.locator("#username").count()) throw Error("Setup repeated for an existing profile");

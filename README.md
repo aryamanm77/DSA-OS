@@ -35,7 +35,7 @@ The simulation shows Hello by default on each launch for classroom demonstration
 
 | Action | How to do it |
 |---|---|
-| Rehearse startup | Open [Hello](http://127.0.0.1:8080/#hello) to preview the five handwritten greetings. The preview preserves your profile and files. Select **Skip Hello and start faster on return** to go straight to the clock on later visits. |
+| Rehearse startup | Open [Hello](http://127.0.0.1:8080/#hello) to preview the handwritten English greeting. The preview preserves your profile and files. Select **Skip Hello and start faster on return** to go straight to the clock on later visits. |
 | Work with folders | Double-click a record, use the sidebar or click a breadcrumb. Desktop shortcuts open with a single click. On narrow screens tap the item, then Open. Swipe the shortcuts row to browse it. |
 | Change files | Use the plus tools or right-click. Ctrl-click selects several items. Use Actions, Ctrl+C, Ctrl+X, Ctrl+V, F2 or Delete. C selects an unused name for each same-folder copy. |
 | Search or sort | Enter a name fragment in the Finder search box and press Enter. Clear the box or change folders to leave results. The dropdown sorts the current directory by name, byte size or creation time. |

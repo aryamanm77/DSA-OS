@@ -152,68 +152,8 @@ window.addEventListener("hashchange", () => {
   if (!$("#boot") && !dialog.open && takeHelloRequest()) hello(true);
 });
 
-// The pen follows the centre of each letter. A new path means the pen
-// leaves the paper, for example to dot a j or cross a t.
-const nam = [
-  "M14 93C54 93 105 3 77 16C50 28 49 147 34 178C42 130 80 9 100 28C118 46 85 179 119 179C148 179 139 14 194 19",
-  "M153 149C180 90 219 74 228 105C218 73 152 114 166 163C176 196 215 175 228 105M228 106C216 154 211 196 249 171Q265 160 280 112L266 178C279 123 324 64 321 113L310 178C323 124 369 62 365 114C362 143 335 213 394 160",
-];
-const joinedA =
-  "M394 160C378 106 478 56 451 132C425 216 367 174 402 116M458 105C450 145 434 219 499 150";
-const wordStart =
-  joinedA +
-  "Q524 125 532 88C518 90 519 103 529 116C568 161 527 196 501 173Q491 161 506 157C531 152 551 174 583 129";
-const greetings = [
-  {
-    word: "hello",
-    width: 594,
-    height: 200,
-    strokes: [
-      "M16 160C64 136 115 70 115 34C115 8 85 8 79 35C71 64 66 135 57 181C63 139 78 97 106 97C155 97 89 182 144 182C188 182 229 146 229 115C229 83 178 82 178 139C178 206 277 199 331 63C355 1 307 -7 293 66C286 103 267 182 323 182C369 182 421 96 428 45C434 -8 383 7 378 110C376 151 378 182 407 182C448 182 455 129 462 117C476 87 531 83 531 134C531 187 459 203 459 147C459 110 488 78 532 106C552 119 567 115 578 95",
-    ],
-  },
-  {
-    word: "Namaste",
-    width: 742,
-    height: 200,
-    strokes: [
-      ...nam,
-      wordStart +
-        "C623 68 630 -3 612 35C594 73 555 223 634 158C710 96 655 75 636 122C609 191 688 198 727 138",
-      "M569 82Q606 73 644 77",
-    ],
-  },
-  {
-    word: "Namaskara",
-    width: 980,
-    height: 200,
-    strokes: [
-      ...nam,
-      wordStart +
-        "C627 68 629 -14 611 26Q593 63 573 179C605 75 676 81 638 125Q624 138 593 140C644 116 610 220 679 157C696 91 731 92 747 109C702 65 646 178 697 179C725 179 736 135 747 103C733 155 727 203 774 157Q793 135 795 94C765 115 826 106 829 113C833 123 790 212 853 159C869 99 911 79 924 110C874 58 821 192 879 177Q904 172 925 103C916 157 899 210 964 147",
-    ],
-  },
-  {
-    word: "Bonjour",
-    width: 710,
-    height: 245,
-    strokes: [
-      "M14 90C26 42 86 1 134 24C165 39 132 97 80 101C176 78 131 205 39 175C24 170 33 146 65 149C100 154 118 196 165 157",
-      "M82 39Q65 91 48 176",
-      "M168 132C187 80 237 84 227 138C216 201 147 187 168 132C195 56 225 157 272 103L253 178C275 110 320 68 315 122C310 162 288 219 354 146L364 104C355 145 348 236 304 228C263 220 338 186 392 142C407 76 466 81 454 138C439 199 378 186 392 142C413 53 453 165 500 103C457 210 517 191 546 112L548 103C520 214 578 182 598 105Q575 116 629 112C641 115 592 227 695 135",
-      "M372 67l1 -3",
-    ],
-  },
-  {
-    word: "Hola",
-    width: 510,
-    height: 200,
-    strokes: [
-      "M15 117C66 106 116 5 88 18Q69 25 44 181M29 132Q92 114 166 109",
-      "M197 17C165 70 118 240 210 157C192 93 279 68 266 137C255 196 191 190 212 126C234 56 264 188 342 71C385 6 339 -14 317 65C296 137 289 224 375 151C391 93 431 83 441 106C392 64 344 190 399 179Q427 172 443 104C428 151 420 213 494 143",
-    ],
-  },
-];
+const helloStroke =
+  "M16 160C64 136 115 70 115 34C115 8 85 8 79 35C71 64 66 135 57 181C63 139 78 97 106 97C155 97 89 182 144 182C188 182 229 146 229 115C229 83 178 82 178 139C178 206 277 199 331 63C355 1 307 -7 293 66C286 103 267 182 323 182C369 182 421 96 428 45C434 -8 383 7 378 110C376 151 378 182 407 182C448 182 455 129 462 117C476 87 531 83 531 134C531 187 459 203 459 147C459 110 488 78 532 106C552 119 567 115 578 95";
 function hello(replay = false) {
   const desktop = $("#desktop");
   $("#popup").hidden = true;
@@ -224,52 +164,31 @@ function hello(replay = false) {
   cover.innerHTML =
     '<div id="script" data-act="setup" aria-label="Continue" role="button" tabindex="0"></div>';
   const page = $("#script");
-  let index = 0;
-  function write() {
-    const { word, width, height, strokes } = greetings[index];
-    page.dataset.word = word;
-    page.innerHTML = `<svg role="img" aria-label="${word}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" style="--factor:${width / 594}">
-      ${strokes.map((d) => `<path pathLength="1" d="${d}"/>`).join("")}
-    </svg>`;
-    if (prefs.still && !replay) {
-      setTimeout(() => {
-        if (page.isConnected) finishHello();
-      }, 2600);
-      return;
-    }
-    const svg = page.firstElementChild;
-    const pens = $$("path", svg);
-    const lengths = pens.map((p) => p.getTotalLength());
-    const total = lengths.reduce((a, b) => a + b, 0);
-    const drawing = index ? 1750 : 2400;
-    let delay = 290;
-    pens.forEach((pen, i) => {
-      const duration = (drawing * lengths[i]) / total;
-      pen.animate([{ strokeDashoffset: 1.03 }, { strokeDashoffset: 0 }], {
-        duration,
-        delay,
-        fill: "both",
-        easing: "cubic-bezier(.22,.13,.70,.93)",
-      });
-      delay += duration + 46;
-    });
-    // The word holds before fading. Replacing the screen cancels the loop.
-    const cycle = svg.animate(
-      [
-        { opacity: 0 },
-        { opacity: 1, offset: 0.12 },
-        { opacity: 1, offset: 0.87 },
-        { opacity: 0 },
-      ],
-      { duration: delay + (index ? 1060 : 2050), fill: "both" },
-    );
-    cycle.onfinish = () => {
-      if (!page.isConnected) return;
-      if (++index === greetings.length) finishHello();
-      else write();
-    };
+  page.dataset.word = "hello";
+  page.innerHTML = `<svg role="img" aria-label="hello" viewBox="0 0 594 200" width="594" height="200" style="--factor:1">
+    <path pathLength="1" d="${helloStroke}"/>
+  </svg>`;
+  const advance = () => {
+    if (page.isConnected) finishHello();
+  };
+  if (prefs.still && !replay) {
+    setTimeout(advance, 2600);
+    return;
   }
-  write();
+  const svg = page.firstElementChild;
+  svg.firstElementChild.animate(
+    [{ strokeDashoffset: 1.03 }, { strokeDashoffset: 0 }],
+    { duration: 2400, delay: 290, fill: "both", easing: "cubic-bezier(.22,.13,.70,.93)" },
+  );
+  svg.animate(
+    [
+      { opacity: 0 },
+      { opacity: 1, offset: 0.12 },
+      { opacity: 1, offset: 0.87 },
+      { opacity: 0 },
+    ],
+    { duration: 4786, fill: "both" },
+  ).onfinish = advance;
 }
 function finishHello() {
   const desktop = $("#desktop");

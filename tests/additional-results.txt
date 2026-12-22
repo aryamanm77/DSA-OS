@@ -1,4 +1,4 @@
-PASS  Greeting cycle reached all five greetings
+PASS  English Hello advances automatically to profile setup
 PASS  Hello on reload preserves profile picture and name
 PASS  C selects non-conflicting names for repeated copies
 PASS  Move and history navigation

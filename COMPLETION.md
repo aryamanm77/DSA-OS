@@ -7,7 +7,7 @@ The local C server owns the virtual workspace. In Finder choose **Window → Til
 - Added DSA Inspector with live C events, linked diagrams, step controls, speed selection, replay, filters, view locking, source excerpts and error details. The five views cover the directory tree, Trash list, two history stacks, print queue and sort array.
 - Replaced the two separate tutorial and diagram apps. Removed their menus, old screens, scripts, unused artwork and font. The new tool observes operations from existing apps.
 - Expanded the desktop Dock to 18 icons. Launchpad includes 72 selectable Mac-style folder designs. Nine new lightweight apps cover notes, reminders, local drafts, media, calendar, calculator, clock and website shortcuts.
-- Recreated the five handwritten greetings, removed the two visible greeting controls and centered the profile, name and Continue button. Kept Aryaman as the default user.
+- Recreated the handwritten English greeting, removed the two visible greeting controls and centered the profile, name and Continue button. Kept Aryaman as the default user.
 - Updated the 19-page college report, architecture and flow diagrams, screenshots, 41 viva questions, revision sheet and both timed walkthroughs. Academic fields without supplied values remain editable placeholders.
 
 ## Implementation
@@ -31,7 +31,7 @@ The Windows build used MinGW GCC 6.3.0 in C11 mode with -Wall, -Wextra and -Wped
 | [C HTTP API](tests/results.txt) | 36 passed | Validation, copy, restore, undo, print and persistence |
 | [Journal](tests/journal-results.txt) | 26 passed | 40 rapid changes, 780 comparisons in one sort, expired cursor and restart |
 | [Chrome](tests/browser-results.txt) | 54 passed | Startup, desktop, apps and readable phone layout |
-| [Additional Chrome checks](tests/additional-results.txt) | 11 passed | Five greetings, saved profile, file actions and phone editing |
+| [Additional Chrome checks](tests/additional-results.txt) | 11 passed | Automatic greeting, saved profile, file actions and phone editing |
 | [Inspector](tests/inspect-results.txt) | 22 passed | Icon picker, nine tools, tiled views, filters, replay isolation, pause, errors, dark mode and reconnection |
 | [C cleanup](tests/cleanup-results.txt) | Passed separately | 50 cycles and 1,500 snapshots. Zero outstanding tracked application records or cJSON allocations. |
 
