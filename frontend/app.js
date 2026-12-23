@@ -36,9 +36,7 @@ function apply() {
   localStorage.setItem("dsa", JSON.stringify(prefs));
 }
 const avatar = () =>
-  prefs.pic
-    ? `<img class="avatar" alt="Profile" src="${esc(prefs.pic)}">`
-    : `<div class="avatar">${icon("user-round", 47)}</div>`;
+  `<img class="avatar" alt="Profile" src="${esc(prefs.pic || "assets/profile.jpg")}">`;
 function notice(msg, app = "files") {
   notes.unshift({ msg, app });
   notes.length = Math.min(12, notes.length);

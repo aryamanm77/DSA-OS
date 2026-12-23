@@ -60,6 +60,7 @@ static void asset(Socket s, const char *url) {
                            "/assets/monterey.jpg",
                            "/assets/ventura.jpg",
                            "/assets/sonoma.jpg",
+                           "/assets/profile.jpg",
                            "/assets/icons.svg",
                            "/assets/inter.woff2",
                            "/assets/logo.svg",
