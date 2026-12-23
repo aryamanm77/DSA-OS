@@ -1637,3 +1637,28 @@ pre {
 .window:not(.max,.full) .titlebar:active {
   cursor: grabbing;
 }
+
+.window[data-split] {
+  inset: 37px auto auto 7px !important;
+  width: calc(50% - 11px) !important;
+  height: calc(100dvh - 130px) !important;
+  min-width: 0;
+  min-height: 0;
+}
+.window[data-split="second"] {
+  left: calc(50% + 4px) !important;
+}
+@media (max-width: 720px) {
+  #bar [data-act="menu:Window"] {
+    display: inline-flex;
+  }
+  .window[data-split] {
+    --split-bottom: calc(var(--dock) + 36px);
+    --split-height: calc((100dvh - 43px - var(--split-bottom)) / 2);
+    width: calc(100% - 14px) !important;
+    height: var(--split-height) !important;
+  }
+  .window[data-split="second"] {
+    inset: calc(43px + var(--split-height)) auto auto 7px !important;
+  }
+}
