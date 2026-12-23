@@ -475,6 +475,7 @@ function closeApp(a, force = false) {
   if (!win(a)) return;
   if (!force && a === "edit" && dirty() && !confirm("Discard unsaved changes?"))
     return;
+  leaveSplitFor(win(a));
   if (a === "inspector") Inspector.close();
   if (win(a).dispose) win(a).dispose();
   win(a).remove();
@@ -539,6 +540,11 @@ function launch(a) {
       h.onpointermove = (ev) => {
         let dx = ev.clientX - x,
           dy = ev.clientY - y;
+        if (w.matches("[data-split]")) {
+          if (Math.hypot(dx, dy) < 5) return;
+          exitSplitScreen();
+          r = w.getBoundingClientRect();
+        }
         if (h.matches(".grip")) {
           w.style.width = Math.min(innerWidth - r.x, r.width + dx) + "px";
           w.style.height =
@@ -562,7 +568,7 @@ function launch(a) {
   renderDesk();
 }
 function clamp(w) {
-  if (w.matches(".max,.full") ||
+  if (w.matches(".max,.full,[data-split]") ||
       (innerWidth <= 720 && !w.classList.contains("positioned"))) return;
   w.style.left =
     Math.max(0, Math.min(w.offsetLeft, innerWidth - w.offsetWidth)) + "px";
@@ -572,6 +578,7 @@ function clamp(w) {
 }
 window.addEventListener("resize", () => $$(".window").forEach(clamp));
 function maximize(a) {
+  leaveSplitFor(win(a));
   win(a).classList.remove("full");
   win(a).classList.toggle("max");
   clamp(win(a));
@@ -584,6 +591,46 @@ function popup(content, x = 8, y = 35) {
     Math.max(5, Math.min(x, innerWidth - p.offsetWidth - 5)) + "px";
   p.style.top =
     Math.max(5, Math.min(y, innerHeight - p.offsetHeight - 5)) + "px";
+}
+function exitSplitScreen() {
+  for (const w of $(".window[data-split]")) {
+    delete w.dataset.split;
+    clamp(w);
+  }
+}
+function leaveSplitFor(w) {
+  if (w?.hasAttribute("data-split")) exitSplitScreen();
+}
+function splitCandidates() {
+  return $(".window:not([hidden])")
+    .sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
+}
+function splitScreen(x) {
+  const [first, ...others] = splitCandidates();
+  if (!others.length) return;
+  if (others.length === 1) {
+    splitWith(first.dataset.app, others[0].dataset.app);
+    return;
+  }
+  popup(
+    others.map((w) => btn(
+      "splitWith:" + first.dataset.app + ":" + w.dataset.app,
+      "Split with " + esc(icons[w.dataset.app]),
+      "columns-2",
+    )).join(""),
+    x,
+  );
+}
+function splitWith(first, second) {
+  const pair = [win(first), win(second)];
+  if (pair.some((w) => !w || w.hidden)) return;
+  exitSplitScreen();
+  for (const [index, w] of pair.entries()) {
+    w.classList.remove("max", "full");
+    w.dataset.split = index === 0 ? "first" : "second";
+    focusApp(w.dataset.app);
+  }
+  focusApp(first);
 }
 const sep = "<hr>";
 const appLink = (a) => btn("app:" + a, art(a, 22) + icons[a]);
@@ -649,6 +696,8 @@ function menu(a, x) {
       btn("keys", "Keyboard shortcuts", "keyboard") +
       btn("about", "About This Mac"),
     Window:
+      btn("splitScreen", "Split Screen…", "columns-2", "", splitCandidates().length < 2) +
+      ($(".window[data-split]") ? btn("exitSplitScreen", "Exit Split Screen", "maximize") : "") +
       btn("tilePair", "Tile Finder and Inspector", "columns-2") +
       sep +
       $$(".window")
@@ -686,11 +735,18 @@ const actions = {
   },
   close: closeApp,
   min: (a) => {
+    leaveSplitFor(win(a));
     win(a).hidden = true;
     topVisible();
   },
   max: maximize,
-  full: (a) => win(a).classList.toggle("full"),
+  full: (a) => {
+    leaveSplitFor(win(a));
+    win(a).classList.toggle("full");
+  },
+  splitScreen: (_, __, b) => splitScreen(parseFloat($("#popup").style.left) || 8),
+  splitWith,
+  exitSplitScreen,
   theme: (i) => {
     prefs.dark = !!+i;
     apply();
@@ -706,6 +762,7 @@ const actions = {
       ? document.exitFullscreen()
       : document.documentElement.requestFullscreen(),
   hideAll: () => {
+    exitSplitScreen();
     $$(".window").forEach((w) => (w.hidden = true));
     topVisible();
   },
@@ -735,6 +792,7 @@ document.addEventListener("click", async (e) => {
   if (b.closest("#popup")) $("#popup").hidden = true;
   const [a, arg, extra] = b.dataset.act.split(":");
   try {
+    if (a === "tilePair") exitSplitScreen();
     await actions[a](arg, extra, b, e);
   } catch (err) {
     notice(err.message, active || "launch");
