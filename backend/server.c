@@ -115,6 +115,8 @@ static void handle(Socket s, int port) {
     }
     *body = 0;
     body += 4;
+    const char *publicHost = getenv("RENDER_EXTERNAL_HOSTNAME");
+    const char *publicOrigin = getenv("RENDER_EXTERNAL_URL");
     char method[10], url[130], a[40], b[40], oa[60], ob[60];
     snprintf(a, sizeof a, "127.0.0.1:%d", port);
     snprintf(b, sizeof b, "localhost:%d", port);
@@ -135,8 +137,9 @@ static void handle(Socket s, int port) {
         while (*v == ' ')
             v++;
         if (!strcasecmp(line, "Host"))
-            host = eq(v, a) || eq(v, b);
-        if (!strcasecmp(line, "Origin") && !eq(v, oa) && !eq(v, ob)) {
+            host = eq(v, a) || eq(v, b) || (publicHost && eq(v, publicHost));
+        if (!strcasecmp(line, "Origin") && !eq(v, oa) && !eq(v, ob) &&
+            !(publicOrigin && eq(v, publicOrigin))) {
             reply(s, NULL);
             return;
         }
@@ -200,7 +203,8 @@ int serve(int port) {
     struct sockaddr_in addr = {0};
     addr.sin_family = AF_INET;
     addr.sin_port = htons(port);
-    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    addr.sin_addr.s_addr = htonl(getenv("RENDER_EXTERNAL_HOSTNAME")
+                                   ? INADDR_ANY : INADDR_LOOPBACK);
 #ifndef _WIN32
     int reuse = 1;
     setsockopt(server, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof reuse);
