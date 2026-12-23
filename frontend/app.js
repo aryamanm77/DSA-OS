@@ -593,7 +593,7 @@ function popup(content, x = 8, y = 35) {
     Math.max(5, Math.min(y, innerHeight - p.offsetHeight - 5)) + "px";
 }
 function exitSplitScreen() {
-  for (const w of $(".window[data-split]")) {
+  for (const w of $$(".window[data-split]")) {
     delete w.dataset.split;
     clamp(w);
   }
@@ -602,7 +602,7 @@ function leaveSplitFor(w) {
   if (w?.hasAttribute("data-split")) exitSplitScreen();
 }
 function splitCandidates() {
-  return $(".window:not([hidden])")
+  return $$(".window:not([hidden])")
     .sort((a, b) => Number(b.style.zIndex) - Number(a.style.zIndex));
 }
 function splitScreen(x) {
