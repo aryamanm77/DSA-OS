@@ -877,6 +877,11 @@ body:has(.window.full.focused:not([hidden])) :is(#dock, #bar) {
   text-align: left;
   margin-bottom: 1px;
 }
+[data-app="settings"] .sidebar button {
+  white-space: nowrap;
+  padding-inline: 7px;
+  gap: 7px;
+}
 .sidebar button:not(.chosen) svg,
 .accent {
   color: var(--blue);
