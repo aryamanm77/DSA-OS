@@ -197,6 +197,10 @@ Json *dispatch(const char *op, Json *in) {
                 traverse(p, order, hits, key);
             set(subject, *key ? key : (p ? p->name : "Trash"));
         }
+    } else if (eq(op, "clearHistory")) {
+        clearStack(&undoTop);
+        clearStack(&redoTop);
+        set(subject, "Undo and Redo");
     } else if (eq(op, "undo") || eq(op, "redo")) {
         Frame *f = eq(op, "redo") ? redoTop : undoTop;
         if (f)

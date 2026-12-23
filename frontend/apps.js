@@ -246,8 +246,11 @@ function binView() {
 function stackView() {
   return `<div class="stackGrid">${["undo", "redo"].map((k) => `<div><h3>${k === "undo" ? "Undo" : "Redo"} · ${data[k].length}</h3>${data[k].map((x, i) => `<div class="frame">${i ? "" : pill("TOP")}<b>${esc(x.label)}</b><small>${dt(x.stamp)}</small></div>`).join("") || "<p>Empty stack</p>"}</div>`).join("")}</div>`;
 }
+function clearHistoryButton() {
+  return btn("clearHistory", "Clear History", "", "", !data.undo.length && !data.redo.length);
+}
 function historyView() {
-  return `<div class="toolbar">${btn("undo", "Undo", "undo-2", "", !data.undo.length)}${btn("redo", "Redo", "redo-2", "", !data.redo.length)}<div class="grow"></div>Last in, first out</div>${stackView()}`;
+  return `<div class="toolbar">${btn("undo", "Undo", "undo-2", "", !data.undo.length)}${btn("redo", "Redo", "redo-2", "", !data.redo.length)}${clearHistoryButton()}<div class="grow"></div>Last in, first out</div>${stackView()}`;
 }
 function printView() {
   return `<div class="toolbar">${art("print", 36)}<b>Virtual Printer</b>${pill(data.paused ? "Paused" : "Ready")}<span class="grow"></span>${btn(data.paused ? "resume" : "pause", data.paused ? "Resume" : "Pause", data.paused ? "play" : "pause")}${btn("dequeue", "Process Next", "play", "primary", data.paused || !data.waiting.length)}</div>
@@ -451,6 +454,18 @@ document.addEventListener("change", async (e) => {
   }
 });
 Object.assign(actions, {
+  clearHistory: async () => {
+    const confirmed = await ask(
+      "Clear Undo and Redo?",
+      "<p>Current files and Trash will stay as they are. Previous changes can no longer be undone or redone.</p>",
+      "Clear History",
+      true,
+    );
+    if (!confirmed) return;
+    await act("clearHistory");
+    if (win("inspector")) actions.live();
+    notice("Undo and Redo cleared.", active || "history");
+  },
   go: (x) => navigate(+x),
   open: openItem,
   openSelected: () => openItem(requireSelection().id),

@@ -111,6 +111,11 @@ const Inspector = (() => {
           cursor = entry.id;
           if (log.length > 64) log.shift();
           if (panel() && live && !first && !reconnect) {
+            if (entry.ok && entry.op === "clearHistory") {
+              waiting = [];
+              choose(null);
+              continue;
+            }
             waiting.push(entry);
             if (waiting.length > 64) {
               waiting.shift();
@@ -815,7 +820,9 @@ const Inspector = (() => {
             !combined && tab === k ? "chosen" : "",
           ),
         )
-        .join("") + btn("combined", "Together", "", combined ? "chosen" : "");
+        .join("") +
+      btn("combined", "Together", "", combined ? "chosen" : "") +
+      (views.includes("stacks") ? clearHistoryButton() : "");
     $("#insHeading").textContent = op
       ? "#" + op.id + "  " + op.source + "  ·  " + op.op
       : "Live Activity";
