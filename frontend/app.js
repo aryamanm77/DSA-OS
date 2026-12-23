@@ -271,6 +271,54 @@ function clock() {
     d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
 setInterval(clock, 10000);
+const desktopIconPositions = new Map();
+function placeDesktopIcon(button, x, y) {
+  const bounds = button.parentElement.getBoundingClientRect();
+  const rect = button.getBoundingClientRect();
+  const left = rect.left - (parseFloat(button.style.left) || 0);
+  const top = rect.top - (parseFloat(button.style.top) || 0);
+  const position = [
+    Math.max(bounds.left - left, Math.min(x, bounds.right - left - rect.width)),
+    Math.max(bounds.top - top, Math.min(y, bounds.bottom - top - rect.height)),
+  ];
+  [button.style.left, button.style.top] = position.map((value) => value + "px");
+  return position;
+}
+function enableDesktopIconDrag(button) {
+  const id = button.dataset.desktop;
+  if (desktopIconPositions.has(id)) {
+    placeDesktopIcon(button, ...desktopIconPositions.get(id));
+  }
+  let drag;
+  let moved = false;
+  button.onpointerdown = (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    moved = false;
+    drag = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      left: parseFloat(button.style.left) || 0,
+      top: parseFloat(button.style.top) || 0,
+    };
+    button.setPointerCapture(event.pointerId);
+  };
+  button.onpointermove = (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    moved = true;
+    desktopIconPositions.set(id, placeDesktopIcon(button, drag.left + dx, drag.top + dy));
+  };
+  button.onlostpointercapture = () => { drag = undefined; };
+  button.ondragstart = (event) => event.preventDefault();
+  button.addEventListener("click", (event) => {
+    if (!moved || event.detail === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+  });
+}
 function renderDesk() {
   $("#bar").innerHTML =
     btn("system", logo) +
@@ -290,6 +338,7 @@ function renderDesk() {
         `<button data-act="open:${n.id}" data-desktop="${n.id}">${fileArt(n, 61)}<span>${esc(n.name)}</span></button>`,
     )
     .join("");
+  $("#space [data-desktop]").forEach(enableDesktopIconDrag);
   $("#dock").innerHTML = dockItems()
     .map(
       (a) =>
@@ -477,14 +526,15 @@ function launch(a) {
   for (let h of [$(".titlebar", w), $(".grip", w)])
     h.onpointerdown = (e) => {
       if (
+        !e.isPrimary || e.button !== 0 ||
         e.target.closest("button") ||
-        w.matches(".max,.full") ||
-        innerWidth <= 720
+        w.matches(".max,.full")
       )
         return;
       let x = e.clientX,
         y = e.clientY,
         r = w.getBoundingClientRect();
+      e.preventDefault();
       h.setPointerCapture(e.pointerId);
       h.onpointermove = (ev) => {
         let dx = ev.clientX - x,
@@ -494,6 +544,12 @@ function launch(a) {
           w.style.height =
             Math.min(innerHeight - r.y - 5, r.height + dy) + "px";
         } else {
+          if (innerWidth <= 720 && !w.classList.contains("positioned")) {
+            if (Math.hypot(dx, dy) < 5) return;
+            w.style.width = Math.round(r.width * 0.86) + "px";
+            w.style.height = Math.round(r.height * 0.82) + "px";
+            w.classList.add("positioned");
+          }
           w.style.left = r.left + dx + "px";
           w.style.top = r.top + dy + "px";
           clamp(w);
@@ -506,7 +562,8 @@ function launch(a) {
   renderDesk();
 }
 function clamp(w) {
-  if (w.matches(".max,.full") || innerWidth <= 720) return;
+  if (w.matches(".max,.full") ||
+      (innerWidth <= 720 && !w.classList.contains("positioned"))) return;
   w.style.left =
     Math.max(0, Math.min(w.offsetLeft, innerWidth - w.offsetWidth)) + "px";
   w.style.top =
