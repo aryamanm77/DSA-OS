@@ -78,7 +78,7 @@ const extraArtwork = {
 };
 const folderBadge = (n) => {
   const pick = prefs.folderIcons?.[n.id];
-  return pick?.created === n.created &&
+  return pick && pick.created === n.created &&
     Object.hasOwn({ ...macArt, ...extraArtwork, ...icons }, pick.art)
     ? pick.art
     : "";
