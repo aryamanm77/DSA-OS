@@ -366,12 +366,20 @@ const photoWallpapers = [
   ["mojave", "Mojave"],
   ["sequoia", "Sequoia"],
   ["tahoe", "Tahoe"],
+  ["snow-leopard", "Snow Leopard"],
+  ["lion", "Lion"],
+  ["mountain-lion", "Mountain Lion"],
+  ["mavericks", "Mavericks"],
+  ["yosemite", "Yosemite"],
+  ["el-capitan", "El Capitan"],
+  ["sierra", "Sierra"],
+  ["high-sierra", "High Sierra"],
 ];
 function wallpaperChoices() {
   const cards = photoWallpapers.map(([key, label], i) => [
     key,
     label,
-    `<span class="wall-preview" style="--preview-x: ${i * 100 / (photoWallpapers.length - 1)}%" aria-hidden="true"></span>`,
+    `<span class="wall-preview" style="--preview-x: ${i * 100 / (photoWallpapers.length - 1)}%; --preview-width: ${photoWallpapers.length * 100}%" aria-hidden="true"></span>`,
   ]);
   cards.splice(1, 0, ["tide", "Tide", '<span class="tide" aria-hidden="true"></span>'],
     ["dusk", "Dusk", '<span class="dusk" aria-hidden="true"></span>']);

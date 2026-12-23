@@ -266,6 +266,30 @@ button.danger,
 .tahoe {
   background: url(assets/tahoe.jpg) center/cover;
 }
+.snow-leopard {
+  background: url(assets/snow-leopard.jpg) center/cover;
+}
+.lion {
+  background: url(assets/lion.jpg) center/cover;
+}
+.mountain-lion {
+  background: url(assets/mountain-lion.jpg) center/cover;
+}
+.mavericks {
+  background: url(assets/mavericks.jpg) center/cover;
+}
+.yosemite {
+  background: url(assets/yosemite.jpg) center/cover;
+}
+.el-capitan {
+  background: url(assets/el-capitan.jpg) center/cover;
+}
+.sierra {
+  background: url(assets/sierra.jpg) center/cover;
+}
+.high-sierra {
+  background: url(assets/high-sierra.jpg) center/cover;
+}
 .tide {
   background:
     radial-gradient(
@@ -1110,7 +1134,7 @@ pre {
   border-radius: 7px;
 }
 .walls .wall-preview {
-  background: var(--base) url(assets/wallpaper-previews.jpg) var(--preview-x) center / 900% 100% no-repeat;
+  background: var(--base) url(assets/wallpaper-previews-classic.jpg) var(--preview-x) center / var(--preview-width) 100% no-repeat;
 }
 .about {
   text-align: center;
