@@ -338,7 +338,7 @@ function renderDesk() {
         `<button data-act="open:${n.id}" data-desktop="${n.id}">${fileArt(n, 61)}<span>${esc(n.name)}</span></button>`,
     )
     .join("");
-  $("#space [data-desktop]").forEach(enableDesktopIconDrag);
+  $$("#space [data-desktop]").forEach(enableDesktopIconDrag);
   $("#dock").innerHTML = dockItems()
     .map(
       (a) =>
