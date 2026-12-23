@@ -57,6 +57,9 @@ static void asset(Socket s, const char *url) {
                            "/apple.js",
                            "/style.css",
                            "/assets/bay.png",
+                           "/assets/monterey.jpg",
+                           "/assets/ventura.jpg",
+                           "/assets/sonoma.jpg",
                            "/assets/icons.svg",
                            "/assets/inter.woff2",
                            "/assets/logo.svg",
@@ -81,6 +84,7 @@ static void asset(Socket s, const char *url) {
                        : eq(ext, ".js")    ? "text/javascript; charset=utf-8"
                        : eq(ext, ".css")   ? "text/css"
                        : eq(ext, ".svg")   ? "image/svg+xml"
+                       : eq(ext, ".jpg")   ? "image/jpeg"
                        : eq(ext, ".png")   ? "image/png"
                        : eq(ext, ".woff2") ? "font/woff2"
                                            : "application/json";

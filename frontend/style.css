@@ -242,6 +242,15 @@ button.danger,
 .bay {
   background: url(assets/bay.png) center/cover;
 }
+.monterey {
+  background: url(assets/monterey.jpg) center/cover;
+}
+.ventura {
+  background: url(assets/ventura.jpg) center/cover;
+}
+.sonoma {
+  background: url(assets/sonoma.jpg) center/cover;
+}
 .tide {
   background:
     radial-gradient(
@@ -1067,8 +1076,11 @@ pre {
   outline: 0;
   user-select: text;
 }
+.row.walls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+}
 .walls button {
-  flex: 1;
   flex-direction: column;
   text-transform: capitalize;
 }
