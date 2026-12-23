@@ -445,7 +445,7 @@ function dockItems() {
 }
 function localPlayer(el, audio) {
   let url;
-  el.innerHTML = `<div class="localViewer">${audio ? art("music", 92) : '<img src="assets/bay.png" alt="Bay wallpaper">'}<b>${audio ? "Choose an audio file" : "Bay"}</b>${audio ? "<audio controls></audio>" : ""}<label class="photo">Open ${audio ? "audio" : "photo"}<input hidden type="file" accept="${audio ? "audio" : "image"}/*"></label></div>`;
+  el.innerHTML = `<div class="localViewer">${audio ? art("music", 92) : '<img src="assets/bay.jpg" alt="Bay wallpaper">'}<b>${audio ? "Choose an audio file" : "Bay"}</b>${audio ? "<audio controls></audio>" : ""}<label class="photo">Open ${audio ? "audio" : "photo"}<input hidden type="file" accept="${audio ? "audio" : "image"}/*"></label></div>`;
   $("input", el).onchange = (e) => {
     const f = e.target.files[0];
     if (!f) return;

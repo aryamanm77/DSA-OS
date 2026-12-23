@@ -240,7 +240,7 @@ button.danger,
   flex: none;
 }
 .bay {
-  background: url(assets/bay.png) center/cover;
+  background: url(assets/bay.jpg) center/cover;
 }
 .monterey {
   background: url(assets/monterey.jpg) center/cover;
@@ -250,6 +250,21 @@ button.danger,
 }
 .sonoma {
   background: url(assets/sonoma.jpg) center/cover;
+}
+.big-sur {
+  background: url(assets/big-sur.jpg) center/cover;
+}
+.catalina {
+  background: url(assets/catalina.jpg) center/cover;
+}
+.mojave {
+  background: url(assets/mojave.jpg) center/cover;
+}
+.sequoia {
+  background: url(assets/sequoia.jpg) center/cover;
+}
+.tahoe {
+  background: url(assets/tahoe.jpg) center/cover;
 }
 .tide {
   background:
@@ -1091,8 +1106,11 @@ pre {
 }
 .walls span {
   width: 100%;
-  aspect-ratio: 1.55;
+  aspect-ratio: 240 / 155;
   border-radius: 7px;
+}
+.walls .wall-preview {
+  background: var(--base) url(assets/wallpaper-previews.jpg) var(--preview-x) center / 900% 100% no-repeat;
 }
 .about {
   text-align: center;

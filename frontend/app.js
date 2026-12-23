@@ -120,19 +120,15 @@ async function boot() {
   try {
     const progress = (p) => ($("#track i").style.width = p + "%");
     progress("14");
-    const bg = new Image();
-    bg.src = "assets/bay.png";
-    const info = fetch("/assets/source.json").then((x) => x.json());
-    const initial = await api("init");
+    const [initial, info] = await Promise.all([
+      api("init"),
+      fetch("/assets/source.json").then((response) => response.json()),
+    ]);
     data = initial.data;
-    progress(46);
-    await Promise.all([bg.decode(), document.fonts.load("500 18px Inter")]);
-    progress(78);
-    source = await info;
+    source = info;
     Inspector.init(initial);
-    if (!prefs.skip) await wait(720);
     progress(100);
-    if (!prefs.skip) await wait(620);
+    if (!prefs.skip) await wait(250);
     const replay = takeHelloRequest();
     if (!replay && prefs.ready && prefs.skip) login();
     else hello(replay);

@@ -23,15 +23,15 @@ static void sendAll(Socket s, const char *bytes, int len) {
         len -= n;
     }
 }
-static void header(Socket s, int status, const char *type, int length) {
+static void header(Socket s, int status, const char *type, int length, const char *cache) {
     char h[600];
     snprintf(
         h, sizeof h,
         "HTTP/1.1 %d %s\r\nContent-Type: %s\r\nContent-Length: %d\r\nX-Content-Type-Options: "
         "nosniff\r\nContent-Security-Policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; "
         "style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri "
-        "'none'\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
-        status, status == 200 ? "OK" : "Error", type, length);
+        "'none'\r\nCache-Control: %s\r\nConnection: close\r\n\r\n",
+        status, status == 200 ? "OK" : "Error", type, length, cache);
     sendAll(s, h, strlen(h));
 }
 static void reply(Socket s, Json *j) {
@@ -43,7 +43,7 @@ static void reply(Socket s, Json *j) {
     char *body = cJSON_PrintUnformatted(j);
     drop(j);
     if (body) {
-        header(s, status, "application/json", strlen(body));
+        header(s, status, "application/json", strlen(body), "no-store");
         sendAll(s, body, strlen(body));
         cJSON_free(body);
     }
@@ -57,6 +57,13 @@ static void asset(Socket s, const char *url) {
                            "/apple.js",
                            "/style.css",
                            "/assets/bay.png",
+                           "/assets/bay.jpg",
+                           "/assets/big-sur.jpg",
+                           "/assets/catalina.jpg",
+                           "/assets/mojave.jpg",
+                           "/assets/sequoia.jpg",
+                           "/assets/tahoe.jpg",
+                           "/assets/wallpaper-previews.jpg",
                            "/assets/monterey.jpg",
                            "/assets/ventura.jpg",
                            "/assets/sonoma.jpg",
@@ -77,7 +84,7 @@ static void asset(Socket s, const char *url) {
     snprintf(path, sizeof path, "frontend%s", url);
     FILE *f = files[i] ? fopen(path, "rb") : NULL;
     if (!f) {
-        header(s, 404, "text/plain", 0);
+        header(s, 404, "text/plain", 0, "no-store");
         return;
     }
     const char *ext = strrchr(url, '.');
@@ -92,7 +99,7 @@ static void asset(Socket s, const char *url) {
     fseek(f, 0, SEEK_END);
     int len = ftell(f);
     rewind(f);
-    header(s, 200, type, len);
+    header(s, 200, type, len, eq(ext, ".jpg") ? "public, max-age=3600" : "no-store");
     char buf[16384];
     int n;
     while ((n = fread(buf, 1, sizeof buf, f)) > 0)

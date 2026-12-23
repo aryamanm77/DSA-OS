@@ -356,6 +356,29 @@ function terminalView(el) {
   };
   el.onclick = () => input.focus();
 }
+const photoWallpapers = [
+  ["bay", "Bay"],
+  ["monterey", "Monterey"],
+  ["ventura", "Ventura"],
+  ["sonoma", "Sonoma"],
+  ["big-sur", "Big Sur"],
+  ["catalina", "Catalina"],
+  ["mojave", "Mojave"],
+  ["sequoia", "Sequoia"],
+  ["tahoe", "Tahoe"],
+];
+function wallpaperChoices() {
+  const cards = photoWallpapers.map(([key, label], i) => [
+    key,
+    label,
+    `<span class="wall-preview" style="--preview-x: ${i * 100 / (photoWallpapers.length - 1)}%" aria-hidden="true"></span>`,
+  ]);
+  cards.splice(1, 0, ["tide", "Tide", '<span class="tide" aria-hidden="true"></span>'],
+    ["dusk", "Dusk", '<span class="dusk" aria-hidden="true"></span>']);
+  return cards.map(([key, label, preview]) =>
+    btn("wall:" + key, preview + label, "", (prefs.wall || "bay") === key ? "chosen" : ""),
+  ).join("");
+}
 function settingsView() {
   const sections = {
     Profile: "user-round",
@@ -368,7 +391,7 @@ function settingsView() {
     .join("")}</aside><div class="pad"><h2>${config}</h2>${
     {
       Profile: `<div class="row">${avatar()}<label class="photo">Change photo<input type="file" hidden accept="image/*" id="photo"></label></div><form id="profileForm">${field(data.user, "Display name")}<button class="primary">Save Profile</button></form><p>The account folder stays at /Users/Aryaman.</p>${btn("resetProfile", "Reset Profile", "rotate-ccw")}`,
-      Appearance: `<div class="choices">${appearance()}</div><h3>Wallpaper</h3><div class="row walls">${[["bay", "Bay"], ["tide", "Tide"], ["dusk", "Dusk"], ["monterey", "Monterey"], ["ventura", "Ventura"], ["sonoma", "Sonoma"]].map(([k, label]) => btn("wall:" + k, `<span class="${k}"></span>${label}`, "", (prefs.wall || "bay") === k ? "chosen" : "")).join("")}</div>`,
+      Appearance: `<div class="choices">${appearance()}</div><h3>Wallpaper</h3><div class="row walls">${wallpaperChoices()}</div>`,
       System: `<label><input id="skip" type="checkbox" ${prefs.skip ? "checked" : ""}> Skip Hello and start faster on return</label><label><input id="still" type="checkbox" ${prefs.still ? "checked" : ""}> Reduce motion</label><div class="row systemButtons">${btn("restart", "Restart", "refresh-cw")}${btn("logout", "Log Out", "log-out")}</div><h3>Sample files</h3><p>Replace all virtual files, history and print jobs with the sample workspace.</p>${btn("reset", "Restore Sample Files", "rotate-ccw", "red")}`,
       About: `<div class="about"><div class="mac-display"><div class="bay"></div></div><h1>macOS</h1><small>Virtual desktop simulation</small></div><h3>About the project</h3><p><b>DSA-OS</b> · Data Structures and Applications Operating System<br>Experience Data Structures in Action.</p><p>Developer/Student: Aryaman<br>Subject: Data Structures and Applications<br>Subject Code: M25BCS304<br>Department: CSE, MITM<br>Backend: C Programming<br>Frontend: HTML, CSS and JavaScript</p><small>Independent student project. This browser simulation is unaffiliated with Apple.</small>`,
     }[config]
